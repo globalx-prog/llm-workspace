@@ -2,7 +2,7 @@
 
 > **System:** AMD Radeon PRO W7800 (48 GB VRAM) | 64 GB RAM | 36 GB Swap | Ubuntu Linux  
 > **Architektur-Standard:** Modulare 4-Säulen-Struktur (abgestimmt auf das [`NAS`-Projekt](file:///home/clemi/Projekte/NAS))  
-> **Stand:** 5. Dezember 2026 (Portfolio-Consolidierung: 7 Startmodi + Multi-Model)
+> **Stand:** 9. Dezember 2026 (Repo-Konsolidierung: Root-Repo `llm-workspace`, Cad + n8n in `llm-optimierungen`)
 
 ---
 
@@ -17,6 +17,23 @@ Jedes Unterprojekt im LLM-Workspace ist eigenständig gekapselt und folgt intern
 | **3. Betrieb / Runtime** | `scripts/` | Tägliche Befehle (Start, Stop, Restart, Status, Bereinigung, Hotkey-Diktat) |
 | **4. Einrichtung** | `setup/` | Nummerierte, reproduzierbare Installationsskripte (`01-...`, `02-...`) |
 | **Einstiegspunkt** | `README.md` | Schnelle Übersicht, Port-Matrix, Architekturdiagramm und Quickstart-Befehle |
+
+---
+
+## 📦 Versionierung & Repos (Stand 9. Dezember 2026)
+
+| Repo | Ziel | Inhalt |
+| :--- | :--- | :--- |
+| **`llm-workspace`** (Root, öffentlich) | `github.com/globalx-prog/llm-workspace` | Grundlage: Root-MDs (`README`, `STRUKTUR`, `TODO_IDEEN`, `PROJEKTIDEEN`, `MODELLWAHL`), `docs/`-Symlink-Farm, `scripts/`, Root-`opencode.json`, `.opencode/agents`, `.vscode`, **`ki-cockpit/`** |
+| **`agent-cli`** | `github.com/globalx-prog/agent-cli` | Multi-Agent-Ökosystem, Launcher, Rollen (Backup zusätzlich `projects/remote-backup.git`) |
+| **`llm-optimierungen`** | `github.com/globalx-prog/llm-optimierungen` | Tuning, Modelfiles, Benchmarks **+ Teilprojekte `3d-cad-studio/` und `n8n-automation/`** (seit 09.12.) |
+| **`ollama-zugriff`** | `github.com/globalx-prog/ollama-zugriff` | Open WebUI, SearXNG, Cloudflare-Tunnel |
+| **`image-video-setup`** | `github.com/globalx-prog/image-video-setup` | ComfyUI Studio (Bild- & Video-KI) |
+| **`digital-twin-memory`** | `github.com/globalx-prog/digital-twin-memory` | Obsidian-Vault, MCP-Gedächtnis |
+| Upstream-Clones (bleiben) | `Niko1221/Strata`, `ggml-org/llama.cpp`, `TiniLLM/ollama-token-monitor` | Fremd-Projekte, nur lokal |
+
+**Nicht versioniert (bewusst):** `Strata-data/` (151 GB Gewichte), `.opencode/node_modules`, `ki-cockpit/dockge/data/` (Dockge-Auth), `ki-cockpit/stacks/` (Laufzeit-Symlink-Farm), `n8n-automation/data` + `files` (Credentials!), `3d-cad-studio/output` — alle via `.gitignore` ausgeschlossen.  
+**Migrations-Shims (09.12.):** Top-Level-Symlinks `3d-cad-studio` → und `n8n-automation` → `llm-optimierungen/…` halten alte absolute Pfade kompatibel.
 
 ---
 
@@ -127,6 +144,17 @@ Jedes Unterprojekt im LLM-Workspace ist eigenständig gekapselt und folgt intern
 │       │   └── test_stt.sh                  # Mikrofon- & API-Diagnosetest
 │       └── setup/                           # Einrichtungs-Skripte
 │           └── 01-install-audio-deps.sh     # Systempakete (wtype, wl-clipboard, jq)
+│
+│   ├── 3d-cad-studio/                       # 🎨 3D- & CAD-Hub (seit 09.12. Teilprojekt)
+│   │   ├── docker-compose.yml               # OpenSCAD-Studio + Three.js-Viewer (Port 3005)
+│   │   ├── blender-studio/                  # Browser-Blender + BlenderMCP (Port 3006/:9876, On-Demand)
+│   │   └── configs/ · docs/ · scripts/ · setup/
+│   │
+│   └── n8n-automation/                      # 🔁 n8n Workflow-Studio (seit 09.12. Teilprojekt)
+│       ├── docker-compose.yml               # Port 5678; data/ + files/ sind gitigoriert (Credentials!)
+│       ├── configs/workflows/               # 01 SearXNG-Recherche, 02 VRAM-sichere ComfyUI-Pipeline,
+│       │                                    #   03 Gedächtnis & Obsidian-Vault
+│       └── docs/ · scripts/ · setup/
 │
 ├── agent-cli/                               # 🤖 Lokales Multi-Agent-Ökosystem & CLI (W7800 48 GB)
 │   ├── README.md                            # Übersicht, Schnellstart & Antigravity-Funktionsvergleich
