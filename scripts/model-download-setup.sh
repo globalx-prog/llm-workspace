@@ -1,0 +1,1 @@
+../llm-optimierungen/scripts/model-download-setup.sh

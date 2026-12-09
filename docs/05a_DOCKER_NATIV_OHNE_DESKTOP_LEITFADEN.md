@@ -1,0 +1,1 @@
+../ollama-zugriff/docs/DOCKER_NATIV_OHNE_DESKTOP_LEITFADEN.md

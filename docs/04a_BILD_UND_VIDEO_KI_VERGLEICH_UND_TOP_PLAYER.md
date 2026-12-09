@@ -1,0 +1,1 @@
+../image-video-setup/docs/BILD_UND_VIDEO_KI_VERGLEICH_UND_TOP_PLAYER.md

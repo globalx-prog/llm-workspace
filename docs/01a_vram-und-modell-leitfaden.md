@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/vram-und-modell-leitfaden.md

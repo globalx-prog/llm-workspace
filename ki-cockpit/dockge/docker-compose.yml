@@ -1,0 +1,41 @@
+# ==============================================================================
+# 🐳 Dockge — Zentrale Docker-Compose- & YAML-Steuerzentrale (Port 5001)
+# ==============================================================================
+# Verwaltet alle verteilten 4-Säulen-Stacks zentral im Browser (Start, Stop,
+# Restart, Pull-Update, Live-Logs, Container-Terminal & Live-YAML-Editor).
+#
+# Wichtig (Dockge Pfad-Regel):
+#   Host-Pfad und Container-Pfad für /home/clemi/Projekte/LLM sind identisch
+#   gemountet, damit alle relativen Volume-Pfade (./config, .env) und
+#   Ordner-Symlinks in ki-cockpit/stacks/ zu 100 % konsistent aufgelöst werden.
+#
+# URL:   http://127.0.0.1:5001
+# Start: docker compose -f /home/clemi/Projekte/LLM/ki-cockpit/dockge/docker-compose.yml up -d
+# ==============================================================================
+name: dockge
+
+services:
+  dockge:
+    image: louislam/dockge:1
+    container_name: dockge
+    restart: unless-stopped
+    ports:
+      # Strikt auf Loopback gebunden (Sicherheits-Standard)
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - /home/clemi/Projekte/LLM:/home/clemi/Projekte/LLM
+    environment:
+      - TZ=Europe/Berlin
+      - DOCKGE_STACKS_DIR=/home/clemi/Projekte/LLM/ki-cockpit/stacks
+      - DOCKGE_ENABLE_CONSOLE=true
+    networks:
+      - ai-network
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+
+networks:
+  ai-network:
+    external: true

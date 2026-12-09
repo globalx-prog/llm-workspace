@@ -1,0 +1,132 @@
+/* Dezente Optimierung der Lesbarkeit für Beschreibungen & Telemetrie-Karten */
+.service-description {
+  line-height: 1.35;
+}
+
+/* W7800 GPU & Lüftersteuerung Panel */
+#w7800-control-panel {
+  margin: 0.75rem auto 1.25rem auto;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.w7800-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.w7800-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+}
+
+.w7800-telemetry-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.w7800-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.w7800-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.w7800-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.w7800-label {
+  min-width: 115px;
+  font-weight: 600;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.w7800-btn {
+  cursor: pointer;
+  padding: 0.32rem 0.68rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.14s ease;
+}
+
+.w7800-btn:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.95);
+  border-color: rgba(148, 163, 184, 0.55);
+}
+
+.w7800-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.w7800-btn.active {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  font-weight: 600;
+}
+
+.w7800-btn.boost.active {
+  background: rgba(249, 115, 22, 0.24);
+  border-color: #fb923c;
+  color: #fff7ed;
+}
+
+.w7800-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.25rem;
+}
+
+.w7800-slider {
+  width: 110px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.w7800-msg {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  min-height: 1.1em;
+}
+
+.w7800-msg.err {
+  color: #fca5a5;
+}

@@ -1,0 +1,22 @@
+---
+- resources:
+    label: clemi-pc Host
+    cpu: true
+    memory: true
+    disk: /
+    cputemp: true
+    uptime: true
+
+- search:
+    provider: custom
+    url: http://127.0.0.1:8081/search?q=
+    target: _blank
+    focus: false
+    showSearchSuggestions: false
+
+- datetime:
+    text_size: lg
+    locale: de
+    format:
+      dateStyle: medium
+      timeStyle: short

@@ -1,0 +1,38 @@
+# ============================================================
+# llm-workspace: Root-Repo der LLM-Grundlage
+# Enthaelt: Doku, scripts/, opencode.json, .opencode/agents, ki-cockpit
+# Alle Unter-Repos und Datengraeber werden AUSGESCHLOSSEN.
+# ============================================================
+
+# == Unter-Repos (eigene GitHub-Repos, nicht hier versioniert) ==
+/agent-cli/
+/llm-optimierungen/
+/ollama-zugriff/
+/image-video-setup/
+/digital-twin-memory/
+/Strata/
+/llama.cpp/
+/ollama-token-monitor/
+
+# == Datengraeber (niemals committen) ==
+/Strata-data/
+/.playwright-mcp/
+.opencode/node_modules/
+__pycache__/
+*.gguf
+*.safetensors
+*.bin
+
+# == Host-Zustand: Symlinks auf Unter-Repos & Umzugs-Shims (09.12.) ==
+/cloudflare
+/3d-cad-studio
+/n8n-automation
+
+# == Laufzeit-Zustand ==
+/ki-cockpit/dockge/data/
+/ki-cockpit/stacks/
+**/.env
+*.log
+.DS_Store
+*.swp
+*~

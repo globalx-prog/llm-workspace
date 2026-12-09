@@ -1,0 +1,1 @@
+../agent-cli/docs/12_GESAMTDOKU_SETUP_VON_SCRATCH.md

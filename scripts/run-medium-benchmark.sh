@@ -1,0 +1,1 @@
+../llm-optimierungen/scripts/run-medium-benchmark.sh

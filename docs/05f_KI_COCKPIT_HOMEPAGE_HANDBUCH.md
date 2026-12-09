@@ -1,0 +1,1 @@
+../ki-cockpit/docs/handbuch-ki-cockpit.md

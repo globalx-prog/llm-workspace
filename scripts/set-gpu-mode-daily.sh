@@ -1,0 +1,1 @@
+../llm-optimierungen/scripts/set-gpu-mode-daily.sh

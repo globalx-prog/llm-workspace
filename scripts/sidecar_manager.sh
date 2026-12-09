@@ -1,0 +1,1 @@
+../agent-cli/scripts/sidecar_manager.sh

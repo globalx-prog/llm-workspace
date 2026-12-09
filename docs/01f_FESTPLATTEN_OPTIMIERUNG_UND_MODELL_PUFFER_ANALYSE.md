@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/FESTPLATTEN_OPTIMIERUNG_UND_MODELL_PUFFER_ANALYSE.md

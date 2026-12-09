@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/SPEICHERBEDARF_UND_HARDWARE_ALLOKATION.md

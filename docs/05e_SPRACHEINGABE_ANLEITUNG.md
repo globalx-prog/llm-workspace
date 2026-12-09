@@ -1,0 +1,1 @@
+../llm-optimierungen/spracheingabe-setup/docs/spracheingabe-anleitung.md

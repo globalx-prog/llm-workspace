@@ -1,0 +1,1 @@
+../agent-cli/docs/10_LOKALES_GEDAECHTNIS_UND_DEFAULT_CONFIG.md

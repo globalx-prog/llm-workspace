@@ -1,0 +1,499 @@
+---
+# ==============================================================================
+# TAB 1: 🎛️ Cockpit & Live-Status
+# ==============================================================================
+- "🔥 W7800 GPU & VRAM Live-Telemetrie":
+    - AMD Radeon PRO W7800 (VRAM & 41-GiB-Wächter):
+        icon: mdi-expansion-card
+        description: "Netto 45.0 GiB GDDR6 · Sicherheitsgrenze ≤ 41.0 GiB (4 GiB Reserve für Wayland)"
+        widget:
+          type: customapi
+          url: http://w7800-telemetry:8085/status
+          refreshInterval: 5000
+          mappings:
+            - field: vram_used_str
+              label: VRAM Belegt
+              format: text
+            - field: vram_free_safe_str
+              label: Bis 41-GiB-Limit
+              format: text
+            - field: vram_guard
+              label: Schutzstatus
+              format: text
+            - field: power_str
+              label: Leistungsprofil
+              format: text
+
+    - GPU-Thermik, Lüfter & Aktive Modelle:
+        icon: mdi-thermometer-lines
+        description: "Echtzeit-Sensoren (sysfs 0 MB VRAM) & geladene Modelle in Ollama / Strata"
+        widget:
+          type: customapi
+          url: http://w7800-telemetry:8085/status
+          refreshInterval: 5000
+          mappings:
+            - field: temp_hotspot_str
+              label: Hotspot / Edge
+              format: text
+            - field: temp_vram_str
+              label: VRAM-Temp
+              format: text
+            - field: fan_str
+              label: Blower-Lüfter
+              format: text
+            - field: active_models_str
+              label: Aktiv im VRAM
+              format: text
+
+    - Auto-VRAM-Arbiter & 1-Klick-Schaltzentrale (:3003):
+        icon: mdi-shield-sync-outline
+        href: http://127.0.0.1:3003
+        description: "Klick öffnen -> 1-Klick VRAM-Freigabe & automatischer 41-GiB-Kollisionsschutz über alle 4 Engines"
+        widget:
+          type: customapi
+          url: http://vram-arbiter:3003/api/status
+          refreshInterval: 5000
+          mappings:
+            - field: auto_guard_str
+              label: Auto-Wächter
+              format: text
+            - field: loaded_engines_str
+              label: Belegte Engines
+              format: text
+            - field: evictions_str
+              label: Schutz-Bilanz
+              format: text
+
+- "🧠 Inferenz-Engines (LLM, Bild/Video & Sprache)":
+    - Ollama GPU-Server (:11434):
+        icon: ollama.png
+        href: http://127.0.0.1:11434/api/tags
+        siteMonitor: http://host.docker.internal:11434/api/version
+        description: "ROCm 6.4 Haupt-Engine · qwen4:35b-a3b (50 t/s), qwen3-coder-speed (66 t/s), inkling-2-mini, qwen2.5vl:7b, bge-m3"
+
+    - Strata HIP 125B (:8080):
+        icon: mdi-rocket-launch
+        href: http://127.0.0.1:8080/v1/models
+        siteMonitor: http://host.docker.internal:8080/v1/models
+        description: "Modus 6 Hard-Mode · Qwen3.8-Flash-Next 125B (IQ4_XS + DFlash2 Draft · 57 t/s @ 128k)"
+
+    - llama-swap / Speedup Web-UI (:5002/ui):
+        icon: mdi-lightning-bolt
+        href: http://127.0.0.1:5002/ui/
+        server: ai-docker
+        container: llama-speedup
+        description: "llama-swap Web-UI (Logs, Token/s, Unload · TTL 15m) · Modus 7: 70B Speculative (+78% Speedup)"
+
+    - ComfyUI Studio (:8188):
+        icon: comfyui.png
+        href: http://127.0.0.1:8188
+        siteMonitor: http://host.docker.internal:8188/system_stats
+        description: "Natives ROCm Bild-, Video- & 3D-Studio (Flux, Juggernaut XL, Wan 2.2, MiniMax) · Vor Video: free_vram.sh!"
+
+    - Speaches STT + Kokoro TTS (:8000):
+        icon: mdi-microphone-message
+        href: http://127.0.0.1:8000/docs
+        server: ai-docker
+        container: whisper-stt
+        description: "CPU INT8/ONNX (0 MB VRAM!) · Whisper-v3-Turbo STT (Super+V) + Kokoro-82M & Thorsten-DE OpenAI-TTS (/v1/audio/speech)"
+
+    - Piper TTS Sprachausgabe (:10200):
+        icon: mdi-volume-high
+        server: ai-docker
+        container: piper-tts
+        description: "Lokale deutsche Sprachsynthese (Thorsten Voice · Wyoming-Protokoll · 0 MB VRAM)"
+
+- "🤖 Chat, Agenten & Werkzeug-Zentralen":
+    - Open WebUI (:3000):
+        icon: open-webui.png
+        href: http://127.0.0.1:3000
+        siteMonitor: http://open-webui:8080/health
+        server: ai-docker
+        container: open-webui
+        description: "Browser-Chat, Vision, RAG, Voice-Call & Cloudflare-Zugang"
+
+    - OpenCode Agent Web (:4096):
+        icon: mdi-robot-outline
+        href: http://100.102.224.36:4096
+        siteMonitor: http://100.102.224.36:4096
+        description: "Multi-Agent Coding (@planner, @coder, @tester, @reviewer) + 3 isolierte Git-Worktrees"
+
+    - mcpo MCP-Werkzeugkatalog (:9000):
+        icon: mdi-tools
+        href: http://127.0.0.1:9000/docs
+        siteMonitor: http://mcpo:9000/docs
+        server: ai-docker
+        container: mcpo
+        description: "Zentraler OpenAPI-Katalog aller 8 Agenten-Tools (SearXNG, Memory, Obsidian, Filesystem, Python-Sandbox)"
+
+    - SearXNG Private Search (:8081):
+        icon: searxng.png
+        href: http://127.0.0.1:8081
+        siteMonitor: http://searxng:8080
+        server: ai-docker
+        container: searxng
+        description: "Anonyme lokale Echtzeit-Websuche für Browser, Open WebUI & /suche MCP"
+
+    - n8n Workflow-Studio (:5678):
+        icon: n8n.png
+        href: http://127.0.0.1:5678
+        siteMonitor: http://n8n:5678/healthz
+        server: ai-docker
+        container: n8n
+        description: "Visuelle Multi-Modal-Pipelines (Ollama/Strata + Whisper + ComfyUI + Dateien + Obsidian · 0% Telemetrie)"
+
+- "🛠️ Infrastruktur, Container & Live-Sidecars":
+    - Dockge Stack- & YAML-Manager (:5001):
+        icon: dockge.png
+        href: http://127.0.0.1:5001
+        siteMonitor: http://dockge:5001
+        server: ai-docker
+        container: dockge
+        description: "Container Start/Stop/Update, Live-Logs, Shell & direkter docker-compose.yml Editor"
+
+    - Doku- & YAML-Reader (:3002):
+        icon: mdi-book-open-page-variant-outline
+        href: http://127.0.0.1:3002/view?file=docs/README.md
+        server: ai-docker
+        container: cockpit-docs
+        description: "Read-Only Browser-Viewer für alle Handbücher (00–05), Mermaid-Diagramme & YAML-Dateien"
+
+    - Cloudflare Zero Trust Tunnel:
+        icon: cloudflare-zero-trust.png
+        server: ai-docker
+        container: cloudflared
+        description: "Gehärteter Outbound-QUIC-Tunnel (nur Open WebUI · 0 offene Router-Ports)"
+
+    - Python-Code-Sandbox (Zero-Net):
+        icon: mdi-shield-bug-outline
+        href: http://127.0.0.1:9000/python-sandbox/docs
+        server: ai-docker
+        container: python-sandbox
+        description: "Air-Gapped Python 3.12 Sandbox (0 Internet, nobody, read_only, 1.5 GB Limit) für OpenWebUI & /sandbox"
+
+    - "Sidecars 7 & 8 (:4097 / :8090)":
+        icon: mdi-sitemap-outline
+        href: http://127.0.0.1:4097
+        description: "On-Demand Mermaid/MEMORY (:4097) & Worktree App-Preview (:8090) via sidecar_manager.sh"
+
+- "🎛️ Modi-Katalog (Modi 1–8) & Schnell-Optionen":
+    - "Modi 1–5: Ollama Single-Model":
+        icon: mdi-numeric-1-box-multiple-outline
+        description: "1: Daily 27B Q8 · 2: Inkling Looped · 4: Coder-Speed (74 t/s) · 5: Distill 35B · Start: start_agent_session.sh"
+
+    - "Modus 6 & 7: Spezial-Engines":
+        icon: mdi-fire
+        description: "6: Strata 125B Hard-Mode (:8080, 57 t/s) · 7: 70B Abliterated Speculative (:5002, Security/Audit)"
+
+    - "Modus 8 & Pipeline: Multi-Agent":
+        icon: mdi-account-group-outline
+        description: "4-Stufen-Pipeline (Plan -> Code -> Test -> Review) via multimodel_project_workflow.sh + Goose CLI"
+
+    - "VRAM-, Lüfter- & Diktat-Optionen":
+        icon: mdi-tune-vertical
+        description: "Super+V: Wayland-Diktat · free_vram.sh: GPU+Swap Reset · set-gpu-mode-daily.sh (200W) / performance.sh (230W)"
+
+# ==============================================================================
+# TAB 2: 🧠 Gedächtnis & Vault (Direkt im Browser abrufen, updaten & erweitern!)
+# ==============================================================================
+- "🧠 Live-Status & Direkt-Editor (Single Source of Truth)":
+    - "📌 Fakten- & Systemregel-Gedächtnis (:3004)":
+        icon: mdi-head-cog-outline
+        href: http://127.0.0.1:3004/?tab=facts
+        description: "Klick öffnen -> Fakten & Regeln durchsuchen, bearbeiten & neu anlegen (agent_memory.db + Auto-Sync MEMORY.md)"
+        widget:
+          type: customapi
+          url: http://memory-studio:3004/api/stats
+          refreshInterval: 5000
+          mappings:
+            - field: facts_count_str
+              label: Bestand
+              format: text
+            - field: facts_categories_str
+              label: Synchronisation
+              format: text
+            - field: facts_last_updated
+              label: Zuletzt geändert
+              format: text
+
+    - "📚 3-Ebenen Obsidian Digital Twin (:3004)":
+        icon: obsidian.png
+        href: http://127.0.0.1:3004/?tab=vault
+        description: "Klick öffnen -> Gewichtete FTS5-Suche, Markdown-Editor, [[WikiLinks]] & Ebenen-Beförderung (Promote)"
+        widget:
+          type: customapi
+          url: http://memory-studio:3004/api/stats
+          refreshInterval: 5000
+          mappings:
+            - field: vault_total_str
+              label: Gesamt-Index
+              format: text
+            - field: layer3_str
+              label: Ebene 3 (Kern)
+              format: text
+            - field: layer2_str
+              label: Ebene 2 (Exzerpt)
+              format: text
+            - field: layer1_str
+              label: Ebene 1 (Roh)
+              format: text
+
+- "📚 3-Ebenen Obsidian-Gehirn & Schnell-Aktionen":
+    - "🟣 Ebene 3 · Permanent Brain (3.5x)":
+        icon: mdi-diamond-stone
+        href: http://127.0.0.1:3004/?tab=vault&layer=3
+        description: "Verifiziertes Kernwissen, MOCs & verknüpfte System-Handbücher (höchste KI-Priorität 3.5x)"
+
+    - "🟠 Ebene 2 · Literature Notes (2.0x)":
+        icon: mdi-book-edit-outline
+        href: http://127.0.0.1:3004/?tab=vault&layer=2
+        description: "Kuratierte Zusammenfassungen, Exzerpte & strukturierte Recherche-Ergebnisse (2.0x)"
+
+    - "⚪ Ebene 1 · Fleeting Notes (1.0x)":
+        icon: mdi-note-text-outline
+        href: http://127.0.0.1:3004/?tab=vault&layer=1
+        description: "Frische Roh-Notizen, Audio-Transkripte & konvertierte PDF/Office-Dokumente (1.0x)"
+
+    - "➕ Neue Notiz / 📥 PDF & OCR-Upload":
+        icon: mdi-file-document-plus-outline
+        href: http://127.0.0.1:3004/?tab=ingest
+        description: "Drag-&-Drop Import für PDF, ODT, DOCX, CSV (0 MB VRAM) + Bild/Scan-OCR via qwen2.5vl:7b nach Ebene 1"
+
+- "🔗 Vernetzung mit OpenCode, Open WebUI, n8n & Nextcloud":
+    - "🕸️ Grafischer 3-Ebenen Wissens-Graph":
+        icon: mdi-graph-outline
+        href: http://127.0.0.1:3004/?tab=graph
+        description: "Interaktives Knoten-Netzwerk aller Notizen & [[WikiLinks]] (Violett=L3, Gold=L2, Silber=L1)"
+
+    - "agent-memory API für OpenWebUI & n8n":
+        icon: mdi-api
+        href: http://127.0.0.1:9000/agent-memory/docs
+        description: "REST/OpenAPI-Schnittstelle (memory_save, memory_search, memory_list) auf Port 9000"
+
+    - "obsidian-twin API für OpenWebUI & n8n":
+        icon: mdi-brain
+        href: http://127.0.0.1:9000/obsidian-twin/docs
+        description: "REST/OpenAPI-Schnittstelle (brain_search, brain_promote_or_write_note, brain_ingest_file)"
+
+    - "📘 Praxis-Anleitung: Gedächtnis & Vault":
+        icon: mdi-school-outline
+        href: http://127.0.0.1:3002/view?file=docs/03g_GEDAECHTNIS_UND_OBSIDIAN_VAULT_PRAXISGUIDE.md
+        description: "Wie Fakten & Obsidian-Vault angepasst, grafisch dargestellt & im Alltag optimal genutzt werden"
+
+# ==============================================================================
+# TAB 3: 🧊 3D & CAD (OpenSCAD · BlenderMCP · ComfyUI Hunyuan3D 2.1)
+# ==============================================================================
+- "🧊 Live-Status der 3 lokalen 3D- & CAD-Engines":
+    - "📐 1. OpenSCAD Studio & 3D-Mesh-Viewer (:3005)":
+        icon: mdi-cube-outline
+        href: http://127.0.0.1:3005
+        description: "Maßhaltiges 3D-Druck-CAD (.scad -> .stl), KI-Bauteil-Generator & interaktiver Three.js Viewer (.stl & .glb)"
+        widget:
+          type: customapi
+          url: http://openscad-studio:3005/api/status
+          refreshInterval: 6000
+          mappings:
+            - field: openscad_str
+              label: CAD-Engine
+              format: text
+            - field: assets_str
+              label: 3D-Bibliothek
+              format: text
+            - field: mcp_cad_str
+              label: KI-Anbindung
+              format: text
+
+    - "🟠 2. Blender 3D-Studio & BlenderMCP (:3006 / :9876)":
+        icon: blender.png
+        href: http://127.0.0.1:3006
+        description: "Szenen, Materialien & Lichter per Chat steuern (/blender) · Web-Blender (:3006 On-Demand in Dockge) oder Nativ"
+        widget:
+          type: customapi
+          url: http://openscad-studio:3005/api/status
+          refreshInterval: 6000
+          mappings:
+            - field: blender_gui_str
+              label: Blender Studio
+              format: text
+            - field: blender_mcp_str
+              label: BlenderMCP Socket
+              format: text
+
+    - "🎨 3. ComfyUI Hunyuan3D 2.1 (Image-to-GLB :8188)":
+        icon: comfyui.png
+        href: http://127.0.0.1:8188
+        description: "Native ROCm 6.4 Core-Integration · Einzelbild oder MultiView zu 3D-Mesh (.glb) in Workflows/04_3d_hunyuan3d_glb"
+        widget:
+          type: customapi
+          url: http://openscad-studio:3005/api/status
+          refreshInterval: 6000
+          mappings:
+            - field: hunyuan_core_str
+              label: ComfyUI 3D-Core
+              format: text
+            - field: hunyuan_model_str
+              label: Hunyuan3D 2.1 Modell
+              format: text
+            - field: hunyuan_wf_str
+              label: ComfyUI Workflow
+              format: text
+
+- "🛠️ 3D-Werkzeuge, Chat-MCPs & Workflows (STL · Blend · GLB)":
+    - "OpenSCAD MCP-Katalog (:9000/openscad)":
+        icon: mdi-vector-polyline
+        href: http://127.0.0.1:9000/openscad/docs
+        description: "OpenAPI/Swagger für Open WebUI & OpenCode (/cad) -> erzeugt druckfertige .stl-Teile per Beschreibung"
+
+    - "BlenderMCP Katalog (:9000/blender)":
+        icon: mdi-axis-arrow
+        href: http://127.0.0.1:9000/blender/docs
+        description: "OpenAPI/Swagger für Open WebUI & OpenCode (/blender) -> steuert bpy-Objekte & exportiert .glb nach :3005"
+
+    - "VRAM für Hunyuan3D freiräumen (:3003)":
+        icon: mdi-shield-sync-outline
+        href: http://127.0.0.1:3003
+        description: "1-Klick 'Platz für ComfyUI (Video / 3D)' oder /3d in OpenCode vor schweren 3D-Mesh-Renders"
+
+    - "📘 Handbuch: 3D- & CAD-Studio (04f)":
+        icon: mdi-book-open-page-variant-outline
+        href: http://127.0.0.1:3002/view?file=docs/04f_3D_UND_CAD_STUDIO.md
+        description: "Komplettanleitung für OpenSCAD, Web-/Nativ-Blender + Addon & Hunyuan3D-2.1 Checkpoint-Download"
+
+# ==============================================================================
+# TAB 4: 📚 Dokumentation & YAMLs (Alle Teile direkt im Browser öffnen!)
+# ==============================================================================
+- "⭐ Zentrale Übersichten & Spickzettel (00)":
+    - "📚 Gesamt-Index (docs/README.md)":
+        icon: mdi-compass-outline
+        href: http://127.0.0.1:3002/view?file=docs/README.md
+        description: "Zentrales Inhaltsverzeichnis aller Kapitel 00–05 inkl. Seitenleisten-Suche"
+
+    - "🗺️ System-Landkarte & Tool-Matrix (00b)":
+        icon: mdi-map-legend
+        href: http://127.0.0.1:3002/view?file=docs/00b_SYSTEM_LANDKARTE_UND_TOOL_MATRIX.md
+        description: "Mermaid-Architektur, alle LIVE/BEREIT/MÖGLICH-Funktionen, Ports & Befehle"
+
+    - "⚡ 1-Seiten-Spickzettel & Remote-Guide":
+        icon: mdi-flash-outline
+        href: http://127.0.0.1:3002/view?file=KOMPAKT_SPICKZETTEL_UND_USE_CASES.md
+        description: "Schnellbefehle für Alltag, Laptop/Handy-Remote via Tailscale & 10 OpenCode Use-Cases"
+
+    - "👑 Modellwahl & Speed-Matrix":
+        icon: mdi-crown-outline
+        href: http://127.0.0.1:3002/view?file=MODELLWAHL.md
+        description: "Welche lokalen Modelle für Coding, Plan, Vision, RAG & Security am schnellsten sind"
+
+    - "🌳 Ordner- & 4-Säulen-Struktur (00a)":
+        icon: mdi-file-tree-outline
+        href: http://127.0.0.1:3002/view?file=docs/00a_Ordner-STRUKTUR.md
+        description: "Vollständiger Verzeichnisbaum, Port-Matrix & NAS-Standard"
+
+    - "🏗️ Gesamtdoku Setup von Scratch (00c)":
+        icon: mdi-hammer-wrench
+        href: http://127.0.0.1:3002/view?file=docs/00c_GESAMTDOKU_SETUP_VON_SCRATCH.md
+        description: "Reproduzierbarer Neuaufbau des gesamten KI-Systems (Phase 0 bis 7)"
+
+- "⚡ Hardware, W7800 VRAM, Lüfter & Stabilität (01)":
+    - "01a · VRAM- & 41-GiB-Stabilitätsleitfaden":
+        icon: mdi-memory
+        href: http://127.0.0.1:3002/view?file=docs/01a_vram-und-modell-leitfaden.md
+        description: "Warum 4 GiB für Wayland frei bleiben müssen & Schutz vor SDMA-Timeouts"
+
+    - "01b · Speicherbedarf & Hardware-Allokation":
+        icon: mdi-chart-donut
+        href: http://127.0.0.1:3002/view?file=docs/01b_SPEICHERBEDARF_UND_HARDWARE_ALLOKATION.md
+        description: "VRAM- & 64-GB-RAM-Kalkulation für parallelen Desktop- und KI-Betrieb"
+
+    - "01c · System-Tuning, Swap & clearswap":
+        icon: mdi-harddisk
+        href: http://127.0.0.1:3002/view?file=docs/01c_SYSTEM_TUNING_SWAP_UND_STABILITAET.md
+        description: "36 GB NVMe-Swap, swappiness & ROCm-sicheres Swap-Reclaim"
+
+    - "01d/e · Lüftersteuerung, LACT & 230W-Boost":
+        icon: mdi-fan
+        href: http://127.0.0.1:3002/view?file=docs/01d_LUEFTERSTEUERUNG_LACT_UND_HARDWARE_KOEXISTENZ.md
+        description: "Lüfterkurven, -24 °C Hotspot-Kühlung & Daily (200W) vs. Boost (230W)"
+
+- "🧠 LLM-Modelle, Benchmarks & Speculative Speedup (02)":
+    - "02a/b · Modell-Bewertung & Lokal vs. Cloud":
+        icon: mdi-scale-balance
+        href: http://127.0.0.1:3002/view?file=docs/02a_MODELL_UEBERSICHT_UND_BEWERTUNG.md
+        description: "Qualitätsbewertung deiner lokalen Modelle im Vergleich zu Cloud-Flaggschiffen"
+
+    - "02d/e · Kontextfenster & ROCm-Stellschrauben":
+        icon: mdi-speedometer
+        href: http://127.0.0.1:3002/view?file=docs/02e_MODELL_GESCHWINDIGKEITEN_STELLSCHRAUBEN_KONTEXTMATRIX.md
+        description: "KV-Cache-Quantisierung, Flash-Attention, Batch-Sizes & maximale Token/s"
+
+    - "02f/g · Benchmark-Ergebnisse & Mess-Guide":
+        icon: mdi-chart-bar
+        href: http://127.0.0.1:3002/view?file=docs/02f_BENCHMARK_RESULTS.md
+        description: "Live gemessene Token/s & Prefill-Werte über das Modell-Portfolio"
+
+    - "02h · Speculative Decoding (+78% Speedup)":
+        icon: mdi-lightning-bolt-outline
+        href: http://127.0.0.1:3002/view?file=docs/02h_LLM_SPEEDUP_UND_SPECULATIVE_DECODING.md
+        description: "Draft-Modell-Architektur auf Port 5002 & llama-swap Konfiguration"
+
+- "🤖 Agenten-CLI, Gedächtnis, Workflows & Bild/Video/Web (03–05)":
+    - "03a/b · Agent-CLI & Täglicher Praxis-Guide":
+        icon: mdi-robot-happy-outline
+        href: http://127.0.0.1:3002/view?file=docs/03a_AGENT_CLI_KOMPLETTHANDBUCH.md
+        description: "OpenCode, Goose, Subagenten (@planner/@coder/@tester/@reviewer) & Worktrees"
+
+    - "03c/d/f · Gedächtnis, mcpo & n8n-Pipelines":
+        icon: mdi-brain
+        href: http://127.0.0.1:3002/view?file=docs/03f_N8N_MULTIMODAL_WORKFLOW_STUDIO.md
+        description: "n8n Workflow-Handbuch (03f), Lokales Gedächtnis (03c) & mcpo-Gateway (:9000)"
+
+    - "04b/c · ComfyUI Bild/Video & Kollisionsschutz":
+        icon: mdi-movie-open-play-outline
+        href: http://127.0.0.1:3002/view?file=docs/04b_HANDBUCH_BILD_UND_VIDEO_KI.md
+        description: "Flux, Wan 2.2, MiniMax Workflows & Sicherheitsregeln zwischen Ollama und ComfyUI"
+
+    - "05c/e/f · Cloudflare, Diktat (Super+V) & Cockpit":
+        icon: mdi-shield-lock-outline
+        href: http://127.0.0.1:3002/view?file=docs/05c_CLOUDFLARE_TUNNEL_UND_SICHERHEIT.md
+        description: "Zero-Trust-Tunnel, Wayland-Spracheingabe (05e) & KI-Cockpit-Handbuch (05f)"
+
+- "📄 Aktive Docker-Compose-, YAML- & Modelfile-Konfigurationen":
+    - "ki-cockpit · docker-compose.yml & services.yaml":
+        icon: mdi-file-code-outline
+        href: http://127.0.0.1:3002/view?file=ki-cockpit/configs/homepage/services.yaml
+        description: "Direkte Einsicht in deine Homepage-Kacheln & Cockpit-Container-Definition"
+
+    - "ollama-zugriff · Open WebUI / SearXNG / Tunnel YAML":
+        icon: mdi-docker
+        href: http://127.0.0.1:3002/view?file=ollama-zugriff/open-webui/docker-compose.yml
+        description: "Gehärtete Compose-Dateien für Open WebUI (:3000), SearXNG (:8081) & Cloudflared"
+
+    - "llm-optimierungen · llama-swap & mcpo YAML":
+        icon: mdi-swap-horizontal-bold
+        href: http://127.0.0.1:3002/view?file=llm-optimierungen/configs/llama-swap/config.yaml
+        description: "Model-Routing, TTL-Auto-Unload, Speculative Flags & mcpo-Compose (:9000)"
+
+    - "agent-cli & Modelfiles · opencode.json / Modelfile":
+        icon: mdi-tune-variant
+        href: http://127.0.0.1:3002/view?file=agent-cli/configs/opencode.json
+        description: "Subagenten-Routing sowie alle Ollama Modelfiles (links in der Seitenleiste wählbar)"
+
+- "🌐 Live-API-Dokus & Offizielle Tool-Referenzen":
+    - "mcpo Live Swagger-UI (:9000/docs)":
+        icon: mdi-api
+        href: http://127.0.0.1:9000/docs
+        description: "Interaktive lokale API-Doku aller eingebundenen MCP-Tools zum direkten Testen"
+
+    - "Whisper STT Live API-Doku (:8000/docs)":
+        icon: mdi-microphone-settings
+        href: http://127.0.0.1:8000/docs
+        description: "Lokale OpenAPI-Oberfläche deines Faster-Whisper-Containers"
+
+    - "Ollama & llama-swap Offizielle Docs":
+        icon: ollama.png
+        href: https://github.com/ollama/ollama/blob/main/docs/modelfile.md
+        description: "Offizielle Modelfile- & Parameter-Referenz (num_ctx, num_gpu, kv_cache)"
+
+    - "Homepage & ComfyUI Offizielle Docs":
+        icon: mdi-book-open-variant
+        href: https://gethomepage.dev/configs/services/
+        description: "Offizielle Widget-/Layout-Referenz für Homepage (:3001)"

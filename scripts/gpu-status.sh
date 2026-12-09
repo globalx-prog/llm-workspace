@@ -1,0 +1,1 @@
+../llm-optimierungen/scripts/gpu-status.sh

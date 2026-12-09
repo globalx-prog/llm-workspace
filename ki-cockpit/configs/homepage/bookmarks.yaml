@@ -1,0 +1,63 @@
+---
+- Schnelleinstieg Lokal (127.0.0.1):
+    - KI-Cockpit (:3001):
+        - abbr: CP
+          href: http://127.0.0.1:3001
+    - VRAM-Schalter (:3003):
+        - abbr: VR
+          href: http://127.0.0.1:3003
+    - Memory-Studio (:3004):
+        - abbr: MS
+          href: http://127.0.0.1:3004
+    - 3D- & CAD-Hub (:3005):
+        - abbr: 3D
+          href: http://127.0.0.1:3005
+    - llama-swap UI (:5002):
+        - abbr: LS
+          href: http://127.0.0.1:5002/ui/
+    - Dockge Stacks (:5001):
+        - abbr: DG
+          href: http://127.0.0.1:5001
+    - Open WebUI (:3000):
+        - abbr: OW
+          href: http://127.0.0.1:3000
+    - n8n Studio (:5678):
+        - abbr: N8
+          href: http://127.0.0.1:5678
+    - ComfyUI (:8188):
+        - abbr: CU
+          href: http://127.0.0.1:8188
+    - MCP Swagger (:9000):
+        - abbr: MC
+          href: http://127.0.0.1:9000/docs
+    - SearXNG (:8081):
+        - abbr: SX
+          href: http://127.0.0.1:8081
+
+- Remote via Tailscale (100.102.224.36):
+    - OpenCode Touch-UI (:4096):
+        - abbr: OC
+          href: http://100.102.224.36:4096
+    - ComfyUI Remote (:8188):
+        - abbr: CR
+          href: http://100.102.224.36:8188
+    - Sidecar 7 Docs (:4097):
+        - abbr: S7
+          href: http://100.102.224.36:4097
+    - Sidecar 8 App (:8090):
+        - abbr: S8
+          href: http://100.102.224.36:8090
+
+- Wichtigste Terminal-Kommandos (Spickzettel):
+    - "Agenten-Cockpit: ./agent-cli/scripts/start_agent_session.sh":
+        - abbr: CLI
+          href: http://127.0.0.1:3001
+    - "8 Sidecars schalten: ./scripts/sidecar_manager.sh":
+        - abbr: SC
+          href: http://127.0.0.1:3001
+    - "VRAM & Swap frei: ./image-video-setup/scripts/free_vram.sh":
+        - abbr: VR
+          href: http://127.0.0.1:3001
+    - "GPU-Lüfterstatus: ./scripts/gpu-status.sh":
+        - abbr: GPU
+          href: http://127.0.0.1:3001

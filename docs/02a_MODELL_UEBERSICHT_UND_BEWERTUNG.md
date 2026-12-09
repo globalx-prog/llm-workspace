@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/MODELL_UEBERSICHT_UND_BEWERTUNG.md

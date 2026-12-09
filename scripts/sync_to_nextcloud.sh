@@ -1,0 +1,1 @@
+../agent-cli/scripts/sync_to_nextcloud.sh

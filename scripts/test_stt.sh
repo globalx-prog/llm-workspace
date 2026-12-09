@@ -1,0 +1,1 @@
+../llm-optimierungen/spracheingabe-setup/scripts/test_stt.sh

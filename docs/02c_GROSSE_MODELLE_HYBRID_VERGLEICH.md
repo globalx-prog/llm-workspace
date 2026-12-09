@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/GROSSE_MODELLE_HYBRID_VERGLEICH.md

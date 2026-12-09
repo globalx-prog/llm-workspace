@@ -1,0 +1,15 @@
+[Unit]
+Description=W7800 GPU & Fan Control API (127.0.0.1:8086) for KI-Cockpit
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/clemi/Projekte/LLM/ki-cockpit
+ExecStart=/usr/bin/python3 /home/clemi/Projekte/LLM/ki-cockpit/scripts/w7800-control.py --host 127.0.0.1 --port 8086
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

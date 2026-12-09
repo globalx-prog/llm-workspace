@@ -1,0 +1,90 @@
+---
+title: "clemi-pc · Lokales KI- & LLM-Cockpit (W7800 48 GB)"
+favicon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/ollama.png
+theme: dark
+color: slate
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: true
+  showSearchSuggestions: true
+layout:
+  # === TAB 1: Live-Cockpit & Dienste ===
+  "🔥 W7800 GPU & VRAM Live-Telemetrie":
+    tab: "🎛️ Cockpit & Live-Status"
+    style: row
+    columns: 3
+  "🧠 Inferenz-Engines (LLM, Bild/Video & Sprache)":
+    tab: "🎛️ Cockpit & Live-Status"
+    style: row
+    columns: 3
+  "🤖 Chat, Agenten & Werkzeug-Zentralen":
+    tab: "🎛️ Cockpit & Live-Status"
+    style: row
+    columns: 5
+  "🛠️ Infrastruktur, Container & Live-Sidecars":
+    tab: "🎛️ Cockpit & Live-Status"
+    style: row
+    columns: 5
+  "🎛️ Modi-Katalog (Modi 1–8) & Schnell-Optionen":
+    tab: "🎛️ Cockpit & Live-Status"
+    style: row
+    columns: 4
+  "Schnelleinstieg Lokal (127.0.0.1)":
+    tab: "🎛️ Cockpit & Live-Status"
+  "Remote via Tailscale (100.102.224.36)":
+    tab: "🎛️ Cockpit & Live-Status"
+  "Wichtigste Terminal-Kommandos (Spickzettel)":
+    tab: "🎛️ Cockpit & Live-Status"
+
+  # === TAB 2: Gedächtnis & 3-Ebenen Obsidian-Vault ===
+  "🧠 Live-Status & Direkt-Editor (Single Source of Truth)":
+    tab: "🧠 Gedächtnis & Vault"
+    style: row
+    columns: 2
+  "📚 3-Ebenen Obsidian-Gehirn & Schnell-Aktionen":
+    tab: "🧠 Gedächtnis & Vault"
+    style: row
+    columns: 4
+  "🔗 Vernetzung mit OpenCode, Open WebUI, n8n & Nextcloud":
+    tab: "🧠 Gedächtnis & Vault"
+    style: row
+    columns: 4
+
+  # === TAB 3: 3D & CAD Studio (OpenSCAD · BlenderMCP · Hunyuan3D 2.1) ===
+  "🧊 Live-Status der 3 lokalen 3D- & CAD-Engines":
+    tab: "🧊 3D & CAD"
+    style: row
+    columns: 3
+  "🛠️ 3D-Werkzeuge, Chat-MCPs & Workflows (STL · Blend · GLB)":
+    tab: "🧊 3D & CAD"
+    style: row
+    columns: 4
+
+  # === TAB 4: Dokumentation, Handbücher & YAML-Einsicht ===
+  "⭐ Zentrale Übersichten & Spickzettel (00)":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 3
+  "⚡ Hardware, W7800 VRAM, Lüfter & Stabilität (01)":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 4
+  "🧠 LLM-Modelle, Benchmarks & Speculative Speedup (02)":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 4
+  "🤖 Agenten-CLI, Gedächtnis, Workflows & Bild/Video/Web (03–05)":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 4
+  "📄 Aktive Docker-Compose-, YAML- & Modelfile-Konfigurationen":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 4
+  "🌐 Live-API-Dokus & Offizielle Tool-Referenzen":
+    tab: "📚 Dokumentation & YAMLs"
+    style: row
+    columns: 4

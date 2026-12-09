@@ -1,0 +1,7 @@
+{
+  "mode": "threshold",
+  "evict_threshold_gib": 39.2,
+  "safe_limit_gib": 41.0,
+  "poll_seconds": 2.5,
+  "pinned_engines": []
+}

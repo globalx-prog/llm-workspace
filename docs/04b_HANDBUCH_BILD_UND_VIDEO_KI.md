@@ -1,0 +1,1 @@
+../image-video-setup/docs/01-handbuch-bild-und-video-ki.md

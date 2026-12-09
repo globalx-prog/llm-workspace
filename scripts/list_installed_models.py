@@ -1,0 +1,1 @@
+../image-video-setup/scripts/list_installed_models.py

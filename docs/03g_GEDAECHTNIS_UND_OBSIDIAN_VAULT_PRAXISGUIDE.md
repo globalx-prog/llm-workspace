@@ -1,0 +1,1 @@
+../ki-cockpit/docs/handbuch-gedaechtnis-und-obsidian-vault.md

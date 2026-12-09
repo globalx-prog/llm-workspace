@@ -1,0 +1,174 @@
+# ==============================================================================
+# 🎛️ KI-Cockpit (Homepage + Read-Only Docker Proxy + W7800 Telemetrie + Doku-Reader)
+# ==============================================================================
+# Zentrale Live-Übersicht für alle KI-Dienste, Ports, Modi 1–8, Sidecars,
+# Container-Zustände, AMD Radeon PRO W7800 (48 GB) Hardware-Telemetrie sowie
+# interaktiver Read-Only-Viewer für alle Handbücher & YAML-Dateien.
+#
+# Ports (strikt lokal auf 127.0.0.1 gehärtet):
+#   - http://127.0.0.1:3001 -> Homepage KI-Cockpit (Tab 1: Cockpit, Tab 2: Doku & YAMLs)
+#   - http://127.0.0.1:3002 -> Read-Only Doku- & YAML-Viewer (Mermaid + Syntax + Suche)
+# ==============================================================================
+name: ki-cockpit
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:${HOMEPAGE_VERSION:-latest}
+    container_name: ki-cockpit
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TZ: Europe/Berlin
+      HOMEPAGE_ALLOWED_HOSTS: "localhost:3001,127.0.0.1:3001,100.102.224.36:3001,clemi-pc:3001,clemi-pc.tailnet:3001"
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - ./configs/homepage:/app/config
+    networks:
+      - ai-network
+      - cockpit-internal
+    depends_on:
+      - docker-socket-proxy
+      - w7800-telemetry
+      - cockpit-docs
+      - vram-arbiter
+      - memory-studio
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+
+  docker-socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:latest
+    container_name: cockpit-docker-proxy
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      INFO: 1
+      IMAGES: 0
+      NETWORKS: 0
+      VOLUMES: 0
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - cockpit-internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+    pids_limit: 128
+
+  w7800-telemetry:
+    image: python:3.12-alpine
+    container_name: w7800-telemetry
+    restart: unless-stopped
+    stop_grace_period: 1s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python3", "/app/w7800_telemetry.py"]
+    volumes:
+      - ./configs/telemetry/w7800_telemetry.py:/app/w7800_telemetry.py:ro
+      - /sys:/host_sys:ro
+    networks:
+      - ai-network
+      - cockpit-internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+
+  cockpit-docs:
+    image: python:3.12-alpine
+    container_name: cockpit-docs
+    restart: unless-stopped
+    stop_grace_period: 1s
+    command: ["python3", "/app/docs_viewer.py"]
+    ports:
+      - "127.0.0.1:3002:3002"
+    volumes:
+      - ./configs/docs-viewer/docs_viewer.py:/app/docs_viewer.py:ro
+      - /home/clemi/Projekte/LLM:/workspace:ro
+    networks:
+      - ai-network
+      - cockpit-internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+
+  vram-arbiter:
+    image: python:3.12-alpine
+    container_name: vram-arbiter
+    restart: unless-stopped
+    stop_grace_period: 1s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python3", "/app/config/vram_arbiter.py"]
+    ports:
+      - "127.0.0.1:3003:3003"
+    volumes:
+      - ./configs/vram-arbiter:/app/config:rw
+      - /sys:/host_sys:ro
+    networks:
+      - ai-network
+      - cockpit-internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+
+  memory-studio:
+    build:
+      context: ./configs/memory-studio
+      dockerfile: Dockerfile
+      network: host
+    image: local/memory-studio:latest
+    container_name: memory-studio
+    restart: unless-stopped
+    stop_grace_period: 1s
+    user: "1000:1000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python3", "/app/memory_studio.py"]
+    ports:
+      - "127.0.0.1:3004:3004"
+    volumes:
+      - ./configs/memory-studio/memory_studio.py:/app/memory_studio.py:ro
+      - /home/clemi/Projekte/LLM:/home/clemi/Projekte/LLM:ro
+      - /home/clemi/Projekte/LLM/agent-cli/configs:/home/clemi/Projekte/LLM/agent-cli/configs:rw
+      - /home/clemi/Projekte/LLM/digital-twin-memory:/home/clemi/Projekte/LLM/digital-twin-memory:rw
+    networks:
+      - ai-network
+      - cockpit-internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+
+networks:
+  ai-network:
+    external: true
+  cockpit-internal:
+    driver: bridge
+    internal: true

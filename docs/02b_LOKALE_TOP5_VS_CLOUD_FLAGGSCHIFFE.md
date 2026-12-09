@@ -1,0 +1,1 @@
+../llm-optimierungen/docs/LOKALE_TOP5_VS_CLOUD_FLAGGSCHIFFE.md
